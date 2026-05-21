@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Curriculum Vitae — Er. Jeevan Singh Bhandari</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --parchment: #f7f3ec;
+      --cream: #faf7f2;
+      --paper: #fffdf9;
+      --ink: #1a1611;
+      --ink-mid: #3d3628;
+      --ink-light: #6b6050;
+      --ink-faint: #a89880;
+      --rule: #d4c9b5;
+      --rule-dark: #b8a898;
+      --burgundy: #7a2c2c;
+      --burgundy-light: #9e3d3d;
+      --seal: #5c3a1e;
+      --accent-line: #8b6914;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--parchment);
+      color: var(--ink);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      font-size: 15px;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    /* Subtle paper texture via CSS */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 28px,
+          rgba(180,160,120,0.04) 28px,
+          rgba(180,160,120,0.04) 29px
+        );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── TOP HEADER BAR ── */
+    .topbar {
+      background: var(--ink);
+      color: var(--parchment);
+      text-align: center;
+      padding: 10px 40px;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      position: sticky;
+      top: 0;
+      z-index: 200;
+    }
+
+    /* ── LAYOUT ── */
+    .page-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 40px 80px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── MASTHEAD ── */
+    .masthead {
+      border-bottom: 3px double var(--ink);
+      padding: 64px 0 40px;
+      text-align: center;
+      position: relative;
+    }
+
+    .masthead::before, .masthead::after {
+      content: '❧';
+      font-size: 1.4rem;
+      color: var(--burgundy);
+      position: absolute;
+      top: 68px;
+    }
+    .masthead::before { left: 0; }
+    .masthead::after { right: 0; }
+
+    .masthead-pretitle {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 20px;
+    }
+
+    .masthead-name {
+      font-family: 'EB Garamond', serif;
+      font-size: clamp(3rem, 5vw, 5rem);
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      margin-bottom: 4px;
+    }
+
+    .masthead-er {
+      font-style: italic;
+      color: var(--burgundy);
+      font-size: 0.6em;
+      vertical-align: super;
+      margin-right: 6px;
+      letter-spacing: 0;
+    }
+
+    .masthead-designation {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.25rem;
+      font-style: italic;
+      color: var(--ink-light);
+      margin-bottom: 28px;
+      letter-spacing: 0.02em;
+    }
+
+    .masthead-rule {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 24px;
+      color: var(--burgundy);
+      font-size: 0.8rem;
+    }
+    .masthead-rule::before, .masthead-rule::after {
+      content: '';
+      flex: 1;
+      max-width: 120px;
+      height: 1px;
+      background: var(--rule-dark);
+    }
+
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px 32px;
+      font-size: 0.8rem;
+      color: var(--ink-light);
+      font-family: 'Jost', sans-serif;
+    }
+    .contact-row span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .contact-row i { width: 13px; height: 13px; color: var(--burgundy); opacity: 0.7; }
+
+    /* ── TWO COLUMN LAYOUT ── */
+    .columns {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 0;
+      align-items: start;
+      margin-top: 48px;
+    }
+
+    .col-main {
+      padding-right: 48px;
+      border-right: 1px solid var(--rule);
+    }
+
+    .col-side {
+      padding-left: 36px;
+    }
+
+    /* ── SECTION HEADINGS ── */
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      margin-bottom: 24px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--rule-dark);
+    }
+
+    .sec-head h2 {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+    }
+
+    .sec-head::after {
+      content: '§';
+      font-family: 'EB Garamond', serif;
+      color: var(--rule-dark);
+      font-size: 1rem;
+      margin-left: auto;
+    }
+
+    /* ── SECTIONS ── */
+    .section-block {
+      margin-bottom: 48px;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .section-block.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── OBJECTIVE ── */
+    .objective-text {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.08rem;
+      line-height: 1.9;
+      color: var(--ink-mid);
+      text-align: justify;
+      hyphens: auto;
+      text-indent: 2em;
+      border-left: 3px solid var(--rule-dark);
+      padding-left: 24px;
+      font-style: italic;
+    }
+
+    /* ── EXPERIENCE ── */
+    .exp-entry {
+      margin-bottom: 36px;
+      padding-bottom: 36px;
+      border-bottom: 1px dashed var(--rule);
+    }
+    .exp-entry:last-child { border-bottom: none; margin-bottom: 0; }
+
+    .exp-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 2px;
+    }
+
+    .exp-role {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .exp-period {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: var(--burgundy);
+      font-weight: 400;
+      border: 1px solid var(--rule-dark);
+      padding: 2px 8px;
+      border-radius: 1px;
+    }
+
+    .exp-org {
+      font-family: 'EB Garamond', serif;
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--ink-light);
+      margin-bottom: 14px;
+    }
+
+    .exp-duties {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .exp-duties li {
+      font-size: 0.84rem;
+      color: var(--ink-mid);
+      line-height: 1.65;
+      padding-left: 20px;
+      position: relative;
+    }
+    .exp-duties li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--burgundy);
+      font-size: 0.7rem;
+      top: 0.25em;
+    }
+
+    /* ── EDUCATION ── */
+    .edu-entry {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 0 20px;
+      margin-bottom: 28px;
+      padding-bottom: 28px;
+      border-bottom: 1px dashed var(--rule);
+    }
+    .edu-entry:last-child { border-bottom: none; margin-bottom: 0; }
+
+    .edu-year {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--burgundy);
+      letter-spacing: 0.05em;
+      padding-top: 3px;
+      text-align: right;
+      border-right: 2px solid var(--rule-dark);
+      padding-right: 16px;
+    }
+
+    .edu-body { padding-left: 4px; }
+
+    .edu-degree {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .edu-inst {
+      font-family: 'EB Garamond', serif;
+      font-style: italic;
+      font-size: 0.9rem;
+      color: var(--ink-light);
+      margin-bottom: 6px;
+    }
+
+    .edu-grade {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-family: 'Jost', sans-serif;
+      letter-spacing: 0.06em;
+      color: var(--seal);
+      border: 1px solid var(--rule-dark);
+      padding: 2px 10px;
+      background: rgba(92,58,30,0.05);
+    }
+    .edu-grade i { width: 11px; height: 11px; }
+
+    /* ── THESIS ── */
+    .thesis-entry {
+      margin-bottom: 20px;
+      padding-left: 16px;
+      border-left: 2px solid var(--rule-dark);
+    }
+    .thesis-type {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      font-family: 'Jost', sans-serif;
+      margin-bottom: 4px;
+    }
+    .thesis-title {
+      font-family: 'EB Garamond', serif;
+      font-size: 0.95rem;
+      font-style: italic;
+      color: var(--ink-mid);
+      line-height: 1.5;
+    }
+
+    /* ── SIDEBAR SECTIONS ── */
+    .side-sec {
+      margin-bottom: 36px;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.6s ease 0.2s, transform 0.6s ease 0.2s;
+    }
+    .side-sec.visible { opacity: 1; transform: translateY(0); }
+
+    .side-sec-head {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      border-bottom: 1px solid var(--rule-dark);
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+    }
+
+    /* Personal info */
+    .info-list { list-style: none; }
+    .info-list li {
+      display: flex;
+      flex-direction: column;
+      padding: 8px 0;
+      border-bottom: 1px dotted var(--rule);
+      font-size: 0.78rem;
+    }
+    .info-list li:last-child { border-bottom: none; }
+    .info-list .lbl {
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      font-family: 'Jost', sans-serif;
+    }
+    .info-list .val {
+      color: var(--ink-mid);
+      font-family: 'EB Garamond', serif;
+      font-size: 0.95rem;
+    }
+
+    /* Skills list */
+    .skills-list { list-style: none; }
+    .skills-list li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 0;
+      border-bottom: 1px dotted var(--rule);
+      font-size: 0.8rem;
+      color: var(--ink-mid);
+      font-family: 'Jost', sans-serif;
+    }
+    .skills-list li:last-child { border-bottom: none; }
+    .skills-list i { width: 13px; height: 13px; color: var(--burgundy); flex-shrink: 0; }
+
+    /* Languages */
+    .lang-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px dotted var(--rule);
+      font-size: 0.78rem;
+    }
+    .lang-row:last-child { border-bottom: none; }
+    .lang-name {
+      font-family: 'EB Garamond', serif;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+    .lang-level {
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      color: var(--ink-faint);
+      text-transform: uppercase;
+      font-family: 'Jost', sans-serif;
+    }
+    .lang-level.mother { color: var(--burgundy); font-style: italic; text-transform: none; letter-spacing: 0; font-family: 'EB Garamond', serif; font-size: 0.82rem; }
+
+    /* Training */
+    .train-list { list-style: none; }
+    .train-list li {
+      padding: 8px 0;
+      border-bottom: 1px dotted var(--rule);
+      font-size: 0.78rem;
+      color: var(--ink-mid);
+      font-family: 'Jost', sans-serif;
+      line-height: 1.5;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+    .train-list li:last-child { border-bottom: none; }
+    .train-list i { width: 13px; height: 13px; color: var(--burgundy); flex-shrink: 0; margin-top: 3px; }
+
+    /* References */
+    .ref-entry {
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px dashed var(--rule);
+    }
+    .ref-entry:last-child { border-bottom: none; margin-bottom: 0; }
+
+    .ref-name {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+    .ref-role-org {
+      font-family: 'EB Garamond', serif;
+      font-style: italic;
+      font-size: 0.85rem;
+      color: var(--ink-light);
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+    .ref-contact-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      color: var(--ink-faint);
+      font-family: 'Jost', sans-serif;
+      margin-bottom: 3px;
+    }
+    .ref-contact-line i { width: 11px; height: 11px; color: var(--burgundy); }
+
+    /* ── FOOTER ── */
+    .cv-footer {
+      margin-top: 56px;
+      padding-top: 20px;
+      border-top: 3px double var(--ink);
+      text-align: center;
+      font-family: 'EB Garamond', serif;
+      font-style: italic;
+      font-size: 0.85rem;
+      color: var(--ink-faint);
+    }
+    .cv-footer .ornament {
+      display: block;
+      font-size: 1.5rem;
+      color: var(--burgundy);
+      margin-bottom: 6px;
+    }
+
+    /* ── SCROLL ANIMATION ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .masthead {
+      animation: fadeUp 0.8s ease both;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .page-wrap { padding: 0 20px 60px; }
+      .columns { grid-template-columns: 1fr; }
+      .col-main { padding-right: 0; border-right: none; border-bottom: 1px solid var(--rule); padding-bottom: 40px; margin-bottom: 40px; }
+      .col-side { padding-left: 0; }
+      .masthead::before, .masthead::after { display: none; }
+    }
+
+    @media print {
+      body { background: white; font-size: 11pt; }
+      .topbar { display: none; }
+      .section-block, .side-sec { opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    Curriculum Vitae &nbsp;·&nbsp; Er. Jeevan Singh Bhandari &nbsp;·&nbsp; Civil Engineer &nbsp;·&nbsp; NEC Reg. No. 92147
+  </div>
+
+  <div class="page-wrap">
+
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <div class="masthead-pretitle">Curriculum Vitae</div>
+      <h1 class="masthead-name">
+        <span class="masthead-er">Er.</span>Jeevan Singh Bhandari
+      </h1>
+      <div class="masthead-designation">Bachelor of Civil Engineering &nbsp;·&nbsp; Structural Design &amp; Project Supervision</div>
+      <div class="masthead-rule">✦</div>
+      <div class="contact-row">
+        <span><i data-lucide="phone"></i> 9865941584</span>
+        <span><i data-lucide="mail"></i> bhandarijs210@gmail.com</span>
+        <span><i data-lucide="map-pin"></i> TCN Chowk, Dhangadi, Kailali</span>
+        <span><i data-lucide="shield-check"></i> NEC Reg. 92147</span>
+      </div>
+    </header>
+
+    <!-- TWO COLUMN -->
+    <div class="columns">
+
+      <!-- MAIN COLUMN -->
+      <div class="col-main">
+
+        <!-- Objective -->
+        <div class="section-block">
+          <div class="sec-head"><h2>Professional Objective</h2></div>
+          <p class="objective-text">
+            I aspire to employ my skills in structural design and project management toward the construction of infrastructure that is safe, sustainable, and cost-effective. Seeking a position of responsibility within a reputable civil engineering firm, I wish to contribute meaningfully through my competence in design, drafting, and field supervision — whilst expanding my professional knowledge and realising the full potential of my capabilities in service of organisational excellence.
+          </p>
+        </div>
+
+        <!-- Experience -->
+        <div class="section-block">
+          <div class="sec-head"><h2>Professional Experience</h2></div>
+
+          <div class="exp-entry">
+            <div class="exp-meta">
+              <div class="exp-role">Site Engineer</div>
+              <div class="exp-period">October 2023 — March 2025</div>
+            </div>
+            <div class="exp-org">Prakriti Engineering Consultancy Pvt. Ltd., Mahendranagar, Kanchanpur</div>
+            <ul class="exp-duties">
+              <li>Conducted on-site supervision of the Overhead Water Tank project at Siddhanath Science Campus, ensuring strict adherence to design specifications throughout all phases of construction.</li>
+              <li>Monitored and enforced quality control protocols for construction materials and workmanship in the field.</li>
+              <li>Prepared day work schedules, bar bending schedules, and systematic daily progress reports for project documentation.</li>
+              <li>Compiled Measurement Books (MB) and Bills of Quantities (BOQ) using Microsoft Excel for accurate quantity estimation.</li>
+              <li>Managed the collection, arrangement, and inventory monitoring of goods and materials for ongoing works.</li>
+              <li>Produced as-built drawings using AutoCAD upon project completion.</li>
+            </ul>
+          </div>
+
+          <div class="exp-entry">
+            <div class="exp-meta">
+              <div class="exp-role">Valuator <span style="font-size:0.8em;font-weight:300;color:var(--ink-light)">(Part Time)</span></div>
+              <div class="exp-period">January 2023 — September 2024</div>
+            </div>
+            <div class="exp-org">Royal Engineering Consultancy Pvt. Ltd., Bheemdatt Municipality–18, Kanchanpur</div>
+            <ul class="exp-duties">
+              <li>Performed professional valuation of land and buildings through systematic site visits and market analysis.</li>
+              <li>Coordinated with clients, banking institutions, and government officials to prepare and validate valuation reports in conformity with Municipal and National laws.</li>
+              <li>Conducted visits to the Department of Survey to authenticate trace maps of assessed properties.</li>
+              <li>Prepared comprehensive valuation reports using Microsoft Word and Excel; produced 2D cadastral maps using ArcMAP.</li>
+              <li>Verified actual property boundaries through site measurement, cross-referenced using AutoCAD and Google Earth Pro.</li>
+              <li>Prepared Seismic Analysis Reports of structures using SAP Analysis and ETABS software.</li>
+              <li>Developed 3D structural visualisations using SketchUp Pro for client presentations.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Education -->
+        <div class="section-block">
+          <div class="sec-head"><h2>Academic Qualifications</h2></div>
+
+          <div class="edu-entry">
+            <div class="edu-year">2019<br/>—<br/>2025</div>
+            <div class="edu-body">
+              <div class="edu-degree">Bachelor of Civil Engineering</div>
+              <div class="edu-inst">School of Engineering, Far Western University</div>
+              <span class="edu-grade"><i data-lucide="award"></i> GPA 3.13 / 4.0 &nbsp;·&nbsp; First Division</span>
+            </div>
+          </div>
+
+          <div class="edu-entry">
+            <div class="edu-year">2015<br/>—<br/>2017</div>
+            <div class="edu-body">
+              <div class="edu-degree">Intermediate Science (NEB)</div>
+              <div class="edu-inst">Little Buddha Academy, Kanchanpur</div>
+              <span class="edu-grade"><i data-lucide="award"></i> 63.60% &nbsp;·&nbsp; First Division</span>
+            </div>
+          </div>
+
+          <div class="edu-entry">
+            <div class="edu-year">2003<br/>—<br/>2015</div>
+            <div class="edu-body">
+              <div class="edu-degree">School Leaving Certificate (SLC)</div>
+              <div class="edu-inst">Shree Bal Jagritee Higher Secondary School, Kanchanpur</div>
+              <span class="edu-grade"><i data-lucide="award"></i> 78.63% &nbsp;·&nbsp; First Division</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Thesis -->
+        <div class="section-block">
+          <div class="sec-head"><h2>Research &amp; Academic Projects</h2></div>
+
+          <div class="thesis-entry">
+            <div class="thesis-type">Seminar Report &amp; Presentation</div>
+            <div class="thesis-title">"On Street Parking in Mahendranagar Streets and Remedial Measures: A Case Study of Mahendranagar City"</div>
+          </div>
+
+          <div class="thesis-entry" style="margin-top:16px">
+            <div class="thesis-type">Final Year Project &amp; Presentation</div>
+            <div class="thesis-title">"Structural Analysis and Design of an Earthquake Resistant Residential Building"</div>
+          </div>
+
+          <div class="thesis-entry" style="margin-top:16px">
+            <div class="thesis-type">Final Year Project &amp; Presentation</div>
+            <div class="thesis-title">"Structural Analysis and Design of an Earthquake Resistant Hospital Building"</div>
+          </div>
+        </div>
+
+        <!-- References -->
+        <div class="section-block">
+          <div class="sec-head"><h2>References</h2></div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px 36px;">
+            <div class="ref-entry">
+              <div class="ref-name">Prof. Dr. Kishan Datta Bhatta</div>
+              <div class="ref-role-org">Dean, Faculty of Engineering<br/>Far Western University</div>
+              <div class="ref-contact-line"><i data-lucide="phone"></i> 9841341094</div>
+              <div class="ref-contact-line"><i data-lucide="mail"></i> dbkishan76@gmail.com</div>
+            </div>
+            <div class="ref-entry">
+              <div class="ref-name">Er. Toran Prasad Bhatt</div>
+              <div class="ref-role-org">Head of School<br/>School of Engineering, Far Western University</div>
+              <div class="ref-contact-line"><i data-lucide="phone"></i> 9851085333</div>
+              <div class="ref-contact-line"><i data-lucide="mail"></i> toranpbhatt@gmail.com</div>
+            </div>
+            <div class="ref-entry">
+              <div class="ref-name">Er. Mahendra Singh</div>
+              <div class="ref-role-org">Managing Director<br/>Royal Engineering Consultancy Pvt. Ltd.</div>
+              <div class="ref-contact-line"><i data-lucide="phone"></i> 9851124299</div>
+              <div class="ref-contact-line"><i data-lucide="mail"></i> cingmahendra@gmail.com</div>
+            </div>
+            <div class="ref-entry">
+              <div class="ref-name">Er. Bharat Chand</div>
+              <div class="ref-role-org">Managing Director<br/>Prakriti Engineering Consultancy Pvt. Ltd.</div>
+              <div class="ref-contact-line"><i data-lucide="phone"></i> 9849624944</div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /col-main -->
+
+      <!-- SIDEBAR -->
+      <div class="col-side">
+
+        <!-- Personal Details -->
+        <div class="side-sec">
+          <div class="side-sec-head">Personal Details</div>
+          <ul class="info-list">
+            <li><span class="lbl">Date of Birth</span><span class="val">16 February 1997</span></li>
+            <li><span class="lbl">Sex</span><span class="val">Male</span></li>
+            <li><span class="lbl">Marital Status</span><span class="val">Married</span></li>
+            <li><span class="lbl">Nationality</span><span class="val">Nepali</span></li>
+            <li><span class="lbl">Blood Group</span><span class="val">O Positive</span></li>
+            <li><span class="lbl">Citizenship No.</span><span class="val">75-01-74-01643</span></li>
+            <li><span class="lbl">PAN No.</span><span class="val">146385821</span></li>
+            <li><span class="lbl">NIN</span><span class="val">329-544-8162</span></li>
+            <li><span class="lbl">Driving Licence (2W)</span><span class="val">01-14-01453315</span></li>
+            <li><span class="lbl">Driving Licence (4W)</span><span class="val">In Process</span></li>
+            <li><span class="lbl">Permanent Address</span><span class="val">Bedkot–7, Lalpur, Kanchanpur</span></li>
+          </ul>
+        </div>
+
+        <!-- Software & Technical Skills -->
+        <div class="side-sec">
+          <div class="side-sec-head">Technical Skills</div>
+          <ul class="skills-list">
+            <li><i data-lucide="table-2"></i> MS Office (Excel, Word, PowerPoint)</li>
+            <li><i data-lucide="pen-tool"></i> AutoCAD 2D &amp; 3D</li>
+            <li><i data-lucide="activity"></i> SAP Analysis &amp; ETABS</li>
+            <li><i data-lucide="box"></i> SketchUp Pro</li>
+            <li><i data-lucide="map"></i> ArcMap (GIS)</li>
+            <li><i data-lucide="globe"></i> Google Earth Pro</li>
+            <li><i data-lucide="crosshair"></i> Total Station &amp; Levelling Machine</li>
+          </ul>
+        </div>
+
+        <!-- Languages -->
+        <div class="side-sec">
+          <div class="side-sec-head">Languages</div>
+          <div class="lang-row"><span class="lang-name">English</span><span class="lang-level">Excellent</span></div>
+          <div class="lang-row"><span class="lang-name">Nepali</span><span class="lang-level">Excellent</span></div>
+          <div class="lang-row"><span class="lang-name">Hindi</span><span class="lang-level">Good</span></div>
+          <div class="lang-row"><span class="lang-name">Japanese</span><span class="lang-level">Basic</span></div>
+          <div class="lang-row"><span class="lang-name">Doteli</span><span class="lang-level mother">Mother Tongue</span></div>
+        </div>
+
+        <!-- Training -->
+        <div class="side-sec">
+          <div class="side-sec-head">Training &amp; Certifications</div>
+          <ul class="train-list">
+            <li><i data-lucide="monitor"></i> 15-Day Training — AutoCAD</li>
+            <li><i data-lucide="building-2"></i> 5-Day Training — National Building Code &amp; Building By-Laws Implementation, Bheemdatt Municipality, Kanchanpur</li>
+            <li><i data-lucide="laptop"></i> Basic Computer Training</li>
+            <li><i data-lucide="ruler"></i> Bar Bending Schedule &amp; Rebar Estimate Training</li>
+          </ul>
+        </div>
+
+        <!-- Other Skills -->
+        <div class="side-sec">
+          <div class="side-sec-head">Core Competencies</div>
+          <ul class="skills-list">
+            <li><i data-lucide="search"></i> Strong Analytical Skills</li>
+            <li><i data-lucide="message-circle"></i> Effective Communication</li>
+            <li><i data-lucide="users"></i> Leadership &amp; Team Collaboration</li>
+            <li><i data-lucide="clock"></i> Time Management</li>
+            <li><i data-lucide="bar-chart-2"></i> Project Management</li>
+            <li><i data-lucide="zap"></i> Problem Solving</li>
+          </ul>
+        </div>
+
+      </div><!-- /col-side -->
+
+    </div><!-- /columns -->
+
+    <!-- FOOTER -->
+    <footer class="cv-footer">
+      <span class="ornament">❦</span>
+      This curriculum vitae is submitted in good faith and all particulars herein are true to the best of my knowledge and belief.
+      <br/>— <em>Er. Jeevan Singh Bhandari</em>
+    </footer>
+
+  </div><!-- /page-wrap -->
+
+  <script>
+    lucide.createIcons();
+
+    // Scroll-triggered reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.section-block, .side-sec').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
